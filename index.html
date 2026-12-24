@@ -457,7 +457,28 @@ Moon Shadow Sunflower™
       .fairy-wrapper, .wing-left, .wing-right, .orb, .fairy-bobbing, .bubble-title::after, .easter-egg-trigger { animation: none !important; }
       * { transition: none !important; }
     }
-  </style>
+      /* ==== New sections: books, process, favorites ==== */
+    .ms-sub { max-width: 640px; margin: 0 auto 26px; font-size: 17px; }
+    .ms-light { color: #f9f3ff; }
+    .ms-grid { display: grid; gap: 24px; }
+    .ms-grid-books { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); max-width: 760px; margin: 0 auto; }
+    .ms-card { background: rgba(255,255,255,0.95); border-radius: 12px; padding: 28px 22px; color: #3a2255; box-shadow: 0 5px 15px rgba(0,0,0,0.06); }
+    .ms-icon { font-size: 34px; }
+    .ms-card-title { font-size: 22px; margin-top: 6px; }
+    .ms-card-sub { font-style: italic; color: #8a5cc4; margin-bottom: 10px; }
+    .ms-card-text { margin-bottom: 18px; }
+    .ms-soon { border: 2px dashed #c79be8; }
+    .ms-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 16px; }
+    .ms-shot { margin: 0; border-radius: 12px; overflow: hidden; background: rgba(255,255,255,0.15); box-shadow: 0 6px 18px rgba(0,0,0,0.18); aspect-ratio: 1 / 1; }
+    .ms-shot img, .ms-shot video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ms-grid-shop { grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); }
+    .ms-product { background: #fff; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; color: #3a2255; box-shadow: 0 5px 15px rgba(0,0,0,0.06); transition: transform 0.3s; }
+    .ms-product:hover { transform: translateY(-5px); }
+    .ms-product img { width: 100%; height: 150px; object-fit: contain; }
+    .ms-p-name { font-weight: bold; font-size: 15px; }
+    .ms-p-tag { font-size: 13px; color: #8a5cc4; }
+    .ms-disclosure { margin-top: 18px; font-size: 13px; opacity: 0.75; }
+</style>
 </head>
 
 <body>
@@ -786,6 +807,79 @@ Moon Shadow Sunflower™
           </p>
         </div>
       </div>
+    </div>
+  </section>
+
+
+  <!-- ===== NEW: My Books ===== -->
+  <section class="bg-clouds" id="books">
+    <div class="container">
+      <h2 class="section-heading" style="color:#3b2158;">My Books</h2>
+      <p class="ms-sub">Stories and guides born under the indigo moon.</p>
+      <div class="ms-grid ms-grid-books">
+        <div class="ms-card">
+          <div class="ms-icon">📖</div>
+          <h3 class="ms-card-title">Intuitive Alchemy</h3>
+          <p class="ms-card-sub">Indigo Paths to Awakening</p>
+          <p class="ms-card-text">My Kindle book on intuition, inner magic and finding your own indigo path. Free to read with Kindle Unlimited.</p>
+          <a href="https://www.amazon.com/dp/B0FG63FHCP?tag=Moonshadow09-20" target="_blank" rel="noopener sponsored" class="whimsical-button">Read it on Amazon</a>
+        </div>
+        <div class="ms-card ms-soon">
+          <div class="ms-icon">🌙</div>
+          <h3 class="ms-card-title">Coloring Books</h3>
+          <p class="ms-card-sub">Coming soon</p>
+          <p class="ms-card-text">Fairies, moons and mystical gardens, drawn for you to color. Kids' books and more stories are on the way too.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEW: Behind the Magic (process gallery) ===== -->
+  <section class="bg-purple" id="process">
+    <div class="container">
+      <h2 class="section-heading">Behind the Magic</h2>
+      <p class="ms-sub ms-light">From the first spark to the final glow: a peek at my creations and how they come to life.</p>
+      <div class="ms-gallery">
+        <figure class="ms-shot"><video src="fairyvid5.mp4" autoplay muted loop playsinline controls preload="metadata"></video></figure>
+        <figure class="ms-shot"><img src="fairy%20art%20gallery1.jpg" alt="Fairy art gallery" loading="lazy"></figure>
+        <figure class="ms-shot"><img src="cfairy12.png" alt="Fairy creation" loading="lazy"></figure>
+        <figure class="ms-shot"><img src="fairy50.jpg" alt="Fairy art" loading="lazy"></figure>
+        <figure class="ms-shot"><video src="hfairyv1.mp4" autoplay muted loop playsinline controls preload="metadata"></video></figure>
+        <figure class="ms-shot"><img src="fairy51.jpg" alt="Fairy art" loading="lazy"></figure>
+        <figure class="ms-shot"><img src="hfairy11.jpg" alt="Fairy art" loading="lazy"></figure>
+        <figure class="ms-shot"><img src="hfairy9.jpg" alt="Fairy art" loading="lazy"></figure>
+        <figure class="ms-shot"><img src="rfairy1.jpg" alt="Fairy art" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEW: Favorite Finds ===== -->
+  <section class="bg-clouds" id="favorites">
+    <div class="container">
+      <h2 class="section-heading" style="color:#3b2158;">MoonShadow's Favorite Finds</h2>
+      <p class="ms-sub">Little treasures I truly love, from my altar to my self-care ritual.</p>
+      <div class="ms-grid ms-grid-shop">
+        <a class="ms-product" href="https://www.amazon.com/dp/B0758337QM?tag=Moonshadow09-20" target="_blank" rel="noopener sponsored">
+          <img src="https://ugc.production.linktr.ee/d86f6486-2f9d-437d-9f02-51b6df849c28_31sFaeeexHL.-SL500-.jpeg" alt="Cast iron cauldron" loading="lazy">
+          <span class="ms-p-name">Cast Iron Cauldron</span><span class="ms-p-tag">Magick tools</span></a>
+        <a class="ms-product" href="https://www.amazon.com/dp/B07NNZHNQF?tag=Moonshadow09-20" target="_blank" rel="noopener sponsored">
+          <img src="https://ugc.production.linktr.ee/b6b44e89-2e65-4ad3-8e9d-e7ae98cc4856_41b-1cVBGFL.-SL500-.jpeg" alt="Spell candles" loading="lazy">
+          <span class="ms-p-name">Spell Candles (40)</span><span class="ms-p-tag">Magick tools</span></a>
+        <a class="ms-product" href="https://www.amazon.com/dp/B0BFHBNCKM?tag=Moonshadow09-20" target="_blank" rel="noopener sponsored">
+          <img src="https://ugc.production.linktr.ee/4cec91d6-22b4-4ff4-8ec2-520e53940399_41eEBmRd8OL.-SL500-.jpeg" alt="Green jade crystal ring" loading="lazy">
+          <span class="ms-p-name">Green Jade Crystal Ring</span><span class="ms-p-tag">Magick tools</span></a>
+        <a class="ms-product" href="https://www.amazon.com/dp/B0DXKPTG92?tag=Moonshadow09-20" target="_blank" rel="noopener sponsored">
+          <img src="https://ugc.production.linktr.ee/1caf8ee3-2c19-4f27-a0a5-639415d425c5_41oAhi2ga2L.-SL500-.jpeg" alt="Lavender Epsom foaming bath" loading="lazy">
+          <span class="ms-p-name">Lavender Epsom Bath</span><span class="ms-p-tag">Self-care</span></a>
+        <a class="ms-product" href="https://www.amazon.com/dp/B0D9N86BYW?tag=Moonshadow09-20" target="_blank" rel="noopener sponsored">
+          <img src="https://ugc.production.linktr.ee/189391ee-8141-43e1-b24e-aa2fb9c0390d_41mCQx-zo2L.-SL500-.jpeg" alt="Raw batana oil" loading="lazy">
+          <span class="ms-p-name">Raw Batana Hair Oil</span><span class="ms-p-tag">Health</span></a>
+        <a class="ms-product" href="https://www.amazon.com/dp/B0DX1KTCQT?tag=Moonshadow09-20" target="_blank" rel="noopener sponsored">
+          <img src="https://ugc.production.linktr.ee/31e1151d-f720-4fe5-ab5d-34bae1145816_41qCV2wG57L.-SL500-.jpeg" alt="Leopard print mini dress" loading="lazy">
+          <span class="ms-p-name">Leopard Mini Dress</span><span class="ms-p-tag">Luxury finds</span></a>
+      </div>
+      <p style="margin-top:26px;"><a href="https://linktr.ee/MoonShadowTheSun" target="_blank" rel="noopener" class="whimsical-button">See all my favorites</a></p>
+      <p class="ms-disclosure">As an Amazon Associate I earn from qualifying purchases. Thank you for supporting my creative world.</p>
     </div>
   </section>
 
