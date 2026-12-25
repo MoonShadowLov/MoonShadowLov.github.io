@@ -30,9 +30,266 @@
     .pb { margin-top: auto; font-size: 13px; color: #fff; background: #9063c9; padding: 4px 12px; border-radius: 14px; }
     footer { padding: 30px 16px 40px; font-size: 14px; color: #3b2158; }
     footer p { margin-bottom: 14px; }
+
+    body { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%25" stop-color="%23ffd4ff"/><stop offset="100%25" stop-color="%23b192df"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="0.5"/></filter></defs><g transform="translate(4,2)"><path d="M2,26 L12,16" stroke="url(%23wg)" stroke-width="2.5" stroke-linecap="round" fill="none" filter="url(%23g)"/><path d="M2,26 L12,16" stroke="%23d4a5ff" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="14" cy="14" r="5" fill="%23fff0ff" opacity="0.9" filter="url(%23g)"/><circle cx="14" cy="14" r="4" fill="url(%23wg)"/><path d="M14,10 L14,18 M10,14 L18,14" stroke="white" stroke-width="1.2" opacity="0.7"/><circle cx="14" cy="14" r="1.5" fill="white" opacity="0.9"/><circle cx="8" cy="8" r="1.5" fill="%23ffc6ff" opacity="0.8"/><circle cx="20" cy="10" r="1.2" fill="%23e0b0ff" opacity="0.7"/><circle cx="10" cy="20" r="1" fill="%23ffdbff" opacity="0.6"/></g></svg>') 4 2, auto; overflow-x: hidden; }
+    a, button { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%25" stop-color="%23ffd4ff"/><stop offset="100%25" stop-color="%23b192df"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="0.5"/></filter></defs><g transform="translate(4,2)"><path d="M2,26 L12,16" stroke="url(%23wg)" stroke-width="2.5" stroke-linecap="round" fill="none" filter="url(%23g)"/><path d="M2,26 L12,16" stroke="%23d4a5ff" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="14" cy="14" r="5" fill="%23fff0ff" opacity="0.9" filter="url(%23g)"/><circle cx="14" cy="14" r="4" fill="url(%23wg)"/><path d="M14,10 L14,18 M10,14 L18,14" stroke="white" stroke-width="1.2" opacity="0.7"/><circle cx="14" cy="14" r="1.5" fill="white" opacity="0.9"/><circle cx="8" cy="8" r="1.5" fill="%23ffc6ff" opacity="0.8"/><circle cx="20" cy="10" r="1.2" fill="%23e0b0ff" opacity="0.7"/><circle cx="10" cy="20" r="1" fill="%23ffdbff" opacity="0.6"/></g></svg>') 4 2, pointer; }
+    /* Mobile Wand */
+    .mobile-wand {
+      position: fixed;
+      width: 40px;
+      height: 40px;
+      pointer-events: none;
+      z-index: 9999;
+      display: none;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
+    }
+
+    /* ==== Floating Orbs ==== */
+    .orb-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      background: radial-gradient(circle, rgba(177, 146, 223, 0.7) 0%, rgba(177, 146, 223, 0) 70%);
+      border-radius: 50%;
+      animation: floatAndFade 15s infinite ease-in-out;
+      will-change: transform, opacity;
+    }
+    @keyframes floatAndFade {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 0.7; }
+      50% { transform: translate(var(--x), var(--y)) scale(1); opacity: 0.3; }
+      100% { transform: translate(0, 0) scale(0.5); opacity: 0.7; }
+    }
+
+    /* ==== FAIRY SYSTEM ==== */
+    .fairy-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+    }
+    .fairy-wrapper {
+      position: absolute;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: transform;
+    }
+    .fairy-1 { animation: fairy1Path 35s ease-in-out infinite; }
+    @keyframes fairy1Path {
+      0%, 100% { left: -10%; top: 20%; }
+      25% { left: 30%; top: 15%; }
+      50% { left: 60%; top: 25%; }
+      75% { left: 90%; top: 18%; }
+    }
+    .fairy-2 { animation: fairy2Path 40s ease-in-out infinite; }
+    @keyframes fairy2Path {
+      0%, 100% { left: 100%; top: 70%; }
+      25% { left: 70%; top: 50%; }
+      50% { left: 40%; top: 35%; }
+      75% { left: 10%; top: 60%; }
+    }
+    .fairy-3 { animation: fairy3Path 45s ease-in-out infinite; }
+    @keyframes fairy3Path {
+      0%, 100% { left: 50%; top: 10%; }
+      25% { left: 80%; top: 40%; }
+      50% { left: 50%; top: 70%; }
+      75% { left: 20%; top: 40%; }
+    }
+    .fairy-4 { animation: fairy4Path 38s ease-in-out infinite; }
+    @keyframes fairy4Path {
+      0%, 100% { left: 15%; top: 80%; }
+      25% { left: 25%; top: 60%; }
+      50% { left: 35%; top: 30%; }
+      75% { left: 45%; top: 50%; }
+    }
+    .fairy-svg {
+      width: 56px;
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 0 6px rgba(255,255,255,0.95)) drop-shadow(0 0 14px rgba(210,160,255,0.55));
+      transform-origin: center;
+    }
+    .wing { transform-box: fill-box; backface-visibility: hidden; }
+    .wing-left { transform-origin: 100% 45%; animation: wingFlapL 0.12s ease-in-out infinite alternate; }
+    .wing-right { transform-origin: 0% 45%; animation: wingFlapR 0.12s ease-in-out infinite alternate; }
+    @keyframes wingFlapL { from { transform: rotate(10deg) scaleX(1); } to { transform: rotate(-18deg) scaleX(0.72); } }
+    @keyframes wingFlapR { from { transform: rotate(-10deg) scaleX(1); } to { transform: rotate(18deg) scaleX(0.72); } }
+    .fairy-bobbing { animation: gentleBob 3s ease-in-out infinite; }
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    /* ==== Fairy Info Popup ==== */
+    .fairy-info { position: fixed; background: linear-gradient(135deg, rgba(254, 245, 255, 0.98), rgba(227, 192, 255, 0.95)); border: 2px solid rgba(177, 146, 223, 0.6); border-radius: 16px; padding: 20px 28px; box-shadow: 0 10px 40px rgba(140, 107, 187, 0.4); z-index: 9998; pointer-events: none; opacity: 0; transform: scale(0.8) translateY(10px); transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); max-width: 280px; text-align: center; }
+    .fairy-info.active { opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }
+    .fairy-info-name { font-size: 22px; font-weight: bold; color: #3b2158; margin-bottom: 8px; text-shadow: 0 0 10px rgba(177, 146, 223, 0.5); }
+    .fairy-info-power { font-size: 14px; color: #4a2a6f; line-height: 1.6; font-style: italic; }
+    .fairy-info-close { position: absolute; top: 8px; right: 12px; background: none; border: none; font-size: 20px; cursor: pointer; color: #8c6bbb; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: all 0.3s ease; }
+    .fairy-info-close:hover { background: rgba(140, 107, 187, 0.2); transform: rotate(90deg); }
+    .fairy-wrapper { cursor: pointer; }
+    .fairy-wrapper:hover .fairy-svg { filter: drop-shadow(0 0 10px rgba(255,255,255,1)) drop-shadow(0 0 20px rgba(210,160,255,0.8)); transform: scale(1.1); }
+    .fairy-svg { transition: all 0.3s ease; }
+    header, main, nav, footer { position: relative; z-index: 1; }
   </style>
 </head>
 <body>
+  <!-- Floating Orbs -->
+  <div class="orb-container"></div>
+
+  <!-- FOUR FLYING FAIRIES -->
+  <div class="fairy-container" id="fairyContainer">
+    <!-- Fairy 1 - Purple/Pink -->
+    <div class="fairy-wrapper fairy-1" data-fairy="1">
+      <div class="fairy-bobbing">
+        <svg class="fairy-svg" viewBox="0 0 220 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="wingGrad1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b9a7ff" stop-opacity="0.85"/><stop offset="35%" stop-color="#d8b3ff" stop-opacity="0.65"/><stop offset="70%" stop-color="#ffc6ff" stop-opacity="0.55"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0.30"/></linearGradient>
+            <linearGradient id="dressGrad1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffb8ff" stop-opacity="0.95"/><stop offset="55%" stop-color="#d8a0ff" stop-opacity="0.85"/><stop offset="100%" stop-color="#bda0ff" stop-opacity="0.85"/></linearGradient>
+            <linearGradient id="hairGrad1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff87d7"/><stop offset="55%" stop-color="#a96bff"/><stop offset="100%" stop-color="#6a4cff"/></linearGradient>
+            <filter id="softGlow1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.65 0" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <g class="wing wing-left" filter="url(#softGlow1)"><path d="M108 92 C 78 52, 35 58, 30 94 C 26 125, 55 142, 82 136 C 95 133, 104 121, 108 110 Z" fill="url(#wingGrad1)" stroke="rgba(255,255,255,0.65)" stroke-width="1.2"/><path d="M110 118 C 78 120, 48 142, 55 170 C 63 203, 100 196, 114 170 C 120 158, 119 132, 112 124 Z" fill="url(#wingGrad1)" stroke="rgba(255,255,255,0.55)" stroke-width="1.1"/></g>
+          <g class="wing wing-right" filter="url(#softGlow1)"><path d="M112 92 C 142 52, 185 58, 190 94 C 194 125, 165 142, 138 136 C 125 133, 116 121, 112 110 Z" fill="url(#wingGrad1)" stroke="rgba(255,255,255,0.65)" stroke-width="1.2"/><path d="M110 118 C 142 120, 172 142, 165 170 C 157 203, 120 196, 106 170 C 100 158, 101 132, 108 124 Z" fill="url(#wingGrad1)" stroke="rgba(255,255,255,0.55)" stroke-width="1.1"/></g>
+          <g class="fairy-core" filter="url(#softGlow1)">
+            <path d="M82 88 C 86 58, 102 48, 110 48 C 118 48, 134 58, 138 88 C 140 104, 132 122, 128 136 C 124 150, 132 162, 138 170 C 126 172, 114 160, 110 150 C 106 160, 94 172, 82 170 C 88 162, 96 150, 92 136 C 88 122, 80 104, 82 88 Z" fill="url(#hairGrad1)" opacity="0.95"/>
+            <circle cx="110" cy="70" r="16" fill="#ffe6f4" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
+            <ellipse cx="104" cy="72" rx="2.2" ry="3.3" fill="#3b2158" opacity="0.9"/>
+            <ellipse cx="116" cy="72" rx="2.2" ry="3.3" fill="#3b2158" opacity="0.9"/>
+            <rect x="106" y="84" width="8" height="10" rx="3" fill="#ffdff0" opacity="0.95"/>
+            <path d="M96 94 C 100 88, 106 86, 110 86 C 114 86, 120 88, 124 94 C 124 106, 120 114, 110 114 C 100 114, 96 106, 96 94 Z" fill="url(#dressGrad1)"/>
+            <path d="M110 112 C 90 118, 78 134, 76 162 C 88 176, 102 182, 110 182 C 118 182, 132 176, 144 162 C 142 134, 130 118, 110 112 Z" fill="url(#dressGrad1)" opacity="0.95"/>
+            <path d="M96 110 C 84 118, 78 126, 72 132" fill="none" stroke="#ffdff0" stroke-width="5" stroke-linecap="round" opacity="0.95"/>
+            <path d="M124 110 C 136 118, 142 126, 148 132" fill="none" stroke="#ffdff0" stroke-width="5" stroke-linecap="round" opacity="0.95"/>
+            <path d="M104 182 C 102 196, 102 206, 104 216" fill="none" stroke="#ffdff0" stroke-width="5" stroke-linecap="round"/>
+            <path d="M116 182 C 118 196, 118 206, 116 216" fill="none" stroke="#ffdff0" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Fairy 2 - Cyan/Aqua -->
+    <div class="fairy-wrapper fairy-2" data-fairy="2">
+      <div class="fairy-bobbing">
+        <svg class="fairy-svg" viewBox="0 0 220 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="wingGrad2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#68f3ff" stop-opacity="0.85"/><stop offset="35%" stop-color="#7bffb8" stop-opacity="0.65"/><stop offset="70%" stop-color="#a0ffea" stop-opacity="0.55"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0.30"/></linearGradient>
+            <linearGradient id="dressGrad2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7bffb8" stop-opacity="0.95"/><stop offset="55%" stop-color="#68f3ff" stop-opacity="0.85"/><stop offset="100%" stop-color="#4dd5e8" stop-opacity="0.85"/></linearGradient>
+            <linearGradient id="hairGrad2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4dd5e8"/><stop offset="55%" stop-color="#68f3ff"/><stop offset="100%" stop-color="#7bffb8"/></linearGradient>
+            <filter id="softGlow2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.65 0" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <g class="wing wing-left" filter="url(#softGlow2)"><path d="M108 92 C 78 52, 35 58, 30 94 C 26 125, 55 142, 82 136 C 95 133, 104 121, 108 110 Z" fill="url(#wingGrad2)" stroke="rgba(255,255,255,0.65)" stroke-width="1.2"/><path d="M110 118 C 78 120, 48 142, 55 170 C 63 203, 100 196, 114 170 C 120 158, 119 132, 112 124 Z" fill="url(#wingGrad2)" stroke="rgba(255,255,255,0.55)" stroke-width="1.1"/></g>
+          <g class="wing wing-right" filter="url(#softGlow2)"><path d="M112 92 C 142 52, 185 58, 190 94 C 194 125, 165 142, 138 136 C 125 133, 116 121, 112 110 Z" fill="url(#wingGrad2)" stroke="rgba(255,255,255,0.65)" stroke-width="1.2"/><path d="M110 118 C 142 120, 172 142, 165 170 C 157 203, 120 196, 106 170 C 100 158, 101 132, 108 124 Z" fill="url(#wingGrad2)" stroke="rgba(255,255,255,0.55)" stroke-width="1.1"/></g>
+          <g class="fairy-core" filter="url(#softGlow2)">
+            <path d="M82 88 C 86 58, 102 48, 110 48 C 118 48, 134 58, 138 88 C 140 104, 132 122, 128 136 C 124 150, 132 162, 138 170 C 126 172, 114 160, 110 150 C 106 160, 94 172, 82 170 C 88 162, 96 150, 92 136 C 88 122, 80 104, 82 88 Z" fill="url(#hairGrad2)" opacity="0.95"/>
+            <circle cx="110" cy="70" r="16" fill="#e6fffa" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
+            <ellipse cx="104" cy="72" rx="2.2" ry="3.3" fill="#2a5858" opacity="0.9"/>
+            <ellipse cx="116" cy="72" rx="2.2" ry="3.3" fill="#2a5858" opacity="0.9"/>
+            <rect x="106" y="84" width="8" height="10" rx="3" fill="#cfffff" opacity="0.95"/>
+            <path d="M96 94 C 100 88, 106 86, 110 86 C 114 86, 120 88, 124 94 C 124 106, 120 114, 110 114 C 100 114, 96 106, 96 94 Z" fill="url(#dressGrad2)"/>
+            <path d="M110 112 C 90 118, 78 134, 76 162 C 88 176, 102 182, 110 182 C 118 182, 132 176, 144 162 C 142 134, 130 118, 110 112 Z" fill="url(#dressGrad2)" opacity="0.95"/>
+            <path d="M96 110 C 84 98, 78 86, 72 76" fill="none" stroke="#cfffff" stroke-width="5" stroke-linecap="round" opacity="0.95"/>
+            <path d="M124 110 C 136 98, 142 86, 148 76" fill="none" stroke="#cfffff" stroke-width="5" stroke-linecap="round" opacity="0.95"/>
+            <path d="M104 182 C 102 196, 102 206, 104 216" fill="none" stroke="#cfffff" stroke-width="5" stroke-linecap="round"/>
+            <path d="M116 182 C 118 196, 118 206, 116 216" fill="none" stroke="#cfffff" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Fairy 3 - Golden/Yellow -->
+    <div class="fairy-wrapper fairy-3" data-fairy="3">
+      <div class="fairy-bobbing">
+        <svg class="fairy-svg" viewBox="0 0 220 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="wingGrad3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffeb99" stop-opacity="0.85"/><stop offset="35%" stop-color="#ffd966" stop-opacity="0.65"/><stop offset="70%" stop-color="#fff4cc" stop-opacity="0.55"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0.30"/></linearGradient>
+            <linearGradient id="dressGrad3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffeb99" stop-opacity="0.95"/><stop offset="55%" stop-color="#ffd966" stop-opacity="0.85"/><stop offset="100%" stop-color="#ffcc33" stop-opacity="0.85"/></linearGradient>
+            <linearGradient id="hairGrad3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffaa00"/><stop offset="55%" stop-color="#ffd966"/><stop offset="100%" stop-color="#ffeb99"/></linearGradient>
+            <filter id="softGlow3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.65 0" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <g class="wing wing-left" filter="url(#softGlow3)"><path d="M108 92 C 78 52, 35 58, 30 94 C 26 125, 55 142, 82 136 C 95 133, 104 121, 108 110 Z" fill="url(#wingGrad3)" stroke="rgba(255,255,255,0.65)" stroke-width="1.2"/><path d="M110 118 C 78 120, 48 142, 55 170 C 63 203, 100 196, 114 170 C 120 158, 119 132, 112 124 Z" fill="url(#wingGrad3)" stroke="rgba(255,255,255,0.55)" stroke-width="1.1"/></g>
+          <g class="wing wing-right" filter="url(#softGlow3)"><path d="M112 92 C 142 52, 185 58, 190 94 C 194 125, 165 142, 138 136 C 125 133, 116 121, 112 110 Z" fill="url(#wingGrad3)" stroke="rgba(255,255,255,0.65)" stroke-width="1.2"/><path d="M110 118 C 142 120, 172 142, 165 170 C 157 203, 120 196, 106 170 C 100 158, 101 132, 108 124 Z" fill="url(#wingGrad3)" stroke="rgba(255,255,255,0.55)" stroke-width="1.1"/></g>
+          <g class="fairy-core" filter="url(#softGlow3)">
+            <path d="M82 88 C 86 58, 102 48, 110 48 C 118 48, 134 58, 138 88 C 140 104, 132 122, 128 136 C 124 150, 132 162, 138 170 C 126 172, 114 160, 110 150 C 106 160, 94 172, 82 170 C 88 162, 96 150, 92 136 C 88 122, 80 104, 82 88 Z" fill="url(#hairGrad3)" opacity="0.95"/>
+            <circle cx="110" cy="70" r="16" fill="#fffaeb" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
+            <ellipse cx="104" cy="72" rx="2.2" ry="3.3" fill="#5c4a1a" opacity="0.9"/>
+            <ellipse cx="116" cy="72" rx="2.2" ry="3.3" fill="#5c4a1a" opacity="0.9"/>
+            <rect x="106" y="84" width="8" height="10" rx="3" fill="#fff8e1" opacity="0.95"/>
+            <path d="M96 94 C 100 88, 106 86, 110 86 C 114 86, 120 88, 124 94 C 124 106, 120 114, 110 114 C 100 114, 96 106, 96 94 Z" fill="url(#dressGrad3)"/>
+            <path d="M110 112 C 90 118, 78 134, 76 162 C 88 176, 102 182, 110 182 C 118 182, 132 176, 144 162 C 142 134, 130 118, 110 112 Z" fill="url(#dressGrad3)" opacity="0.95"/>
+            <path d="M96 110 C 74 112, 62 114, 54 116" fill="none" stroke="#fff8e1" stroke-width="5" stroke-linecap="round" opacity="0.95"/>
+            <path d="M124 110 C 146 112, 158 114, 166 116" fill="none" stroke="#fff8e1" stroke-width="5" stroke-linecap="round" opacity="0.95"/>
+            <path d="M104 182 C 106 196, 112 206, 116 216" fill="none" stroke="#fff8e1" stroke-width="5" stroke-linecap="round"/>
+            <path d="M116 182 C 114 196, 108 206, 104 216" fill="none" stroke="#fff8e1" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Fairy 4 - Green/Mint -->
+    <div class="fairy-wrapper fairy-4" data-fairy="4">
+      <div class="fairy-bobbing">
+        <svg class="fairy-svg" viewBox="0 0 220 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="wingGrad4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#99ffcc" stop-opacity="0.85"/><stop offset="35%" stop-color="#66ffaa" stop-opacity="0.65"/><stop offset="70%" stop-color="#ccffee" stop-opacity="0.55"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0.30"/></linearGradient>
+            <linearGradient id="dressGrad4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#99ffcc" stop-opacity="0.95"/><stop offset="55%" stop-color="#66ffaa" stop-opacity="0.85"/><stop offset="100%" stop-color="#33ff88" stop-opacity="0.85"/></linearGradient>
+            <linearGradient id="hairGrad4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00dd77"/><stop offset="55%" stop-color="#66ffaa"/><stop offset="100%" stop-color="#99ffcc"/></linearGradient>
+            <filter id="softGlow4" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.65 0" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <g class="wing wing-left" filter="url(#softGlow4)"><path d="M108 92 C 78 52, 35 58, 30 94 C 26 125, 55 142, 82 136 C 95 133, 104 121, 108 110 Z" fill="url(#wingGrad4)" stroke="rgba(255,255,255,0.65)" stroke-width="1.2"/><path d="M110 118 C 78 120, 48 142, 55 170 C 63 203, 100 196, 114 170 C 120 158, 119 132, 112 124 Z" fill="url(#wingGrad4)" stroke="rgba(255,255,255,0.55)" stroke-width="1.1"/></g>
+          <g class="wing wing-right" filter="url(#softGlow4)"><path d="M112 92 C 142 52, 185 58, 190 94 C 194 125, 165 142, 138 136 C 125 133, 116 121, 112 110 Z" fill="url(#wingGrad4)" stroke="rgba(255,255,255,0.65)" stroke-width="1.2"/><path d="M110 118 C 142 120, 172 142, 165 170 C 157 203, 120 196, 106 170 C 100 158, 101 132, 108 124 Z" fill="url(#wingGrad4)" stroke="rgba(255,255,255,0.55)" stroke-width="1.1"/></g>
+          <g class="fairy-core" filter="url(#softGlow4)">
+            <path d="M82 88 C 86 58, 102 48, 110 48 C 118 48, 134 58, 138 88 C 140 104, 132 122, 128 136 C 124 150, 132 162, 138 170 C 126 172, 114 160, 110 150 C 106 160, 94 172, 82 170 C 88 162, 96 150, 92 136 C 88 122, 80 104, 82 88 Z" fill="url(#hairGrad4)" opacity="0.95"/>
+            <circle cx="110" cy="70" r="16" fill="#f0fff7" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
+            <ellipse cx="104" cy="72" rx="2.2" ry="3.3" fill="#1a4d33" opacity="0.9"/>
+            <ellipse cx="116" cy="72" rx="2.2" ry="3.3" fill="#1a4d33" opacity="0.9"/>
+            <rect x="106" y="84" width="8" height="10" rx="3" fill="#e6fff2" opacity="0.95"/>
+            <path d="M96 94 C 100 88, 106 86, 110 86 C 114 86, 120 88, 124 94 C 124 106, 120 114, 110 114 C 100 114, 96 106, 96 94 Z" fill="url(#dressGrad4)"/>
+            <path d="M110 112 C 90 118, 78 134, 76 162 C 88 176, 102 182, 110 182 C 118 182, 132 176, 144 162 C 142 134, 130 118, 110 112 Z" fill="url(#dressGrad4)" opacity="0.95"/>
+            <path d="M96 110 C 90 120, 88 130, 86 138" fill="none" stroke="#e6fff2" stroke-width="5" stroke-linecap="round" opacity="0.95"/>
+            <path d="M124 110 C 130 98, 136 90, 142 82" fill="none" stroke="#e6fff2" stroke-width="5" stroke-linecap="round" opacity="0.95"/>
+            <path d="M104 182 C 102 196, 102 206, 104 216" fill="none" stroke="#e6fff2" stroke-width="5" stroke-linecap="round"/>
+            <path d="M116 182 C 118 196, 118 206, 116 216" fill="none" stroke="#e6fff2" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Wand -->
+  <div class="mobile-wand">
+    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 32 32">
+      <defs>
+        <linearGradient id="mwg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffd4ff"/><stop offset="100%" stop-color="#b192df"/></linearGradient>
+        <filter id="mg"><feGaussianBlur stdDeviation="0.8"/></filter>
+      </defs>
+      <g transform="translate(4,2)">
+        <path d="M2,26 L12,16" stroke="url(#mwg)" stroke-width="3" stroke-linecap="round" fill="none" filter="url(#mg)"/>
+        <path d="M2,26 L12,16" stroke="#d4a5ff" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <circle cx="14" cy="14" r="6" fill="#fff0ff" opacity="0.9" filter="url(#mg)"/>
+        <circle cx="14" cy="14" r="5" fill="url(#mwg)"/>
+        <path d="M14,9 L14,19 M9,14 L19,14" stroke="white" stroke-width="1.5" opacity="0.8"/>
+        <circle cx="14" cy="14" r="2" fill="white" opacity="0.95"/>
+        <circle cx="7" cy="7" r="2" fill="#ffc6ff" opacity="0.85"/>
+        <circle cx="21" cy="9" r="1.5" fill="#e0b0ff" opacity="0.75"/>
+        <circle cx="9" cy="21" r="1.3" fill="#ffdbff" opacity="0.7"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Fairy Info Popup -->
+  <div class="fairy-info" id="fairyInfo">
+    <button class="fairy-info-close" id="closeFairyInfo">×</button>
+    <div class="fairy-info-name" id="fairyName"></div>
+    <div class="fairy-info-power" id="fairyPower"></div>
+  </div>
   <header>
     <img class="logo" src="fairy1.png" alt="MoonShadow Sunflower">
     <h1>MoonShadow's Favorite Finds</h1>
@@ -160,5 +417,164 @@
     <p>As an Amazon Associate I earn from qualifying purchases. Thank you for supporting my creative world. 🌙</p>
     <a class="home" href="index.html">✦ Back to MoonShadow Sunflower</a>
   </footer>
+<script>
+    // ========================================
+    // FAIRY INTERACTION
+    // ========================================
+    const fairies = document.querySelectorAll('.fairy-wrapper');
+    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2, rafId = null;
+
+    document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+    document.addEventListener('touchmove', (e) => { mouseX = e.touches[0].clientX; mouseY = e.touches[0].clientY; }, { passive: true });
+
+    function updateFairyInteraction() {
+      fairies.forEach(fairy => {
+        const rect = fairy.getBoundingClientRect();
+        const deltaX = mouseX - (rect.left + rect.width / 2);
+        const deltaY = mouseY - (rect.top + rect.height / 2);
+        const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+        if (distance < 250) {
+          const strength = Math.max(0, 1 - distance / 250);
+          fairy.style.transform = `translate(${-deltaX * strength * 0.2}px, ${-deltaY * strength * 0.2}px)`;
+          const svg = fairy.querySelector('.fairy-svg');
+          if (svg) svg.style.filter = distance < 150
+            ? 'drop-shadow(0 0 10px rgba(255,255,255,1)) drop-shadow(0 0 20px rgba(210,160,255,0.9))'
+            : 'drop-shadow(0 0 6px rgba(255,255,255,0.95)) drop-shadow(0 0 14px rgba(210,160,255,0.55))';
+        } else {
+          fairy.style.transform = 'translate(0, 0)';
+          const svg = fairy.querySelector('.fairy-svg');
+          if (svg) svg.style.filter = 'drop-shadow(0 0 6px rgba(255,255,255,0.95)) drop-shadow(0 0 14px rgba(210,160,255,0.55))';
+        }
+      });
+      rafId = requestAnimationFrame(updateFairyInteraction);
+    }
+    updateFairyInteraction();
+
+    // ========================================
+    // FAIRY DUST TRAIL
+    // ========================================
+    const dustColors = { '1': '#ffb8ff', '2': '#68f3ff', '3': '#ffd966', '4': '#66ffaa' };
+
+    function createFairyDust(x, y, color) {
+      const dust = document.createElement('div');
+      const size = Math.random() * 6 + 2;
+      Object.assign(dust.style, { width: size+'px', height: size+'px', left: x+'px', top: y+'px', background: color, boxShadow: `0 0 6px ${color}, 0 0 12px rgba(210,160,255,0.45)`, borderRadius: '50%', position: 'fixed', pointerEvents: 'none', zIndex: '45', opacity: '0.85', transition: 'all 1.5s linear', willChange: 'transform, opacity' });
+      document.body.appendChild(dust);
+      requestAnimationFrame(() => { dust.style.opacity = '0'; dust.style.transform = `translateY(30px) translateX(${Math.random()*16-8}px)`; });
+      setTimeout(() => dust.remove(), 1550);
+    }
+
+    setInterval(() => {
+      fairies.forEach(fairy => {
+        const fairyNum = fairy.getAttribute('data-fairy');
+        const svg = fairy.querySelector('.fairy-svg');
+        if (!svg) return;
+        const rect = svg.getBoundingClientRect();
+        createFairyDust(rect.left + rect.width/2 + (Math.random()*14-7), rect.top + rect.height/2 + (Math.random()*14-7), dustColors[fairyNum]);
+      });
+    }, 180);
+
+    // ========================================
+    // SPARKLE
+    // ========================================
+    let lastSparkleTime = 0;
+    const mobileWand = document.querySelector('.mobile-wand');
+    const sparklePool = [];
+    for (let i = 0; i < 20; i++) {
+      const s = document.createElement('div');
+      Object.assign(s.style, { borderRadius:'50%', position:'fixed', pointerEvents:'none', zIndex:'9999', display:'none', willChange:'transform,opacity' });
+      document.body.appendChild(s);
+      sparklePool.push(s);
+    }
+    let sparkleIndex = 0;
+
+    function createSparkle(x, y) {
+      const now = Date.now();
+      if (now - lastSparkleTime < 50) return;
+      lastSparkleTime = now;
+      const s = sparklePool[sparkleIndex];
+      sparkleIndex = (sparkleIndex + 1) % 20;
+      const size = Math.random() * 10 + 5;
+      Object.assign(s.style, { width: size+'px', height: size+'px', left: x+'px', top: y+'px', background: 'radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 70%)', opacity: '1', transform: `scale(${Math.random()*0.5+0.5})`, display: 'block', transition: 'opacity 0.8s ease-out, transform 0.8s ease-out' });
+      requestAnimationFrame(() => { s.style.opacity = '0'; s.style.transform = `scale(0) translate(${Math.random()*50-25}px,${Math.random()*50-25}px)`; });
+      setTimeout(() => { s.style.display = 'none'; }, 800);
+    }
+
+    document.addEventListener('mousemove', (e) => createSparkle(e.clientX, e.clientY), { passive: true });
+    let touchActive = false;
+    document.addEventListener('touchmove', (e) => {
+      if (!touchActive) return;
+      const t = e.touches[0];
+      mobileWand.style.display = 'block';
+      mobileWand.style.left = t.clientX+'px';
+      mobileWand.style.top = t.clientY+'px';
+      createSparkle(t.clientX, t.clientY);
+    }, { passive: true });
+    document.addEventListener('touchstart', () => { touchActive = true; }, { passive: true });
+    document.addEventListener('touchend', () => { touchActive = false; mobileWand.style.display = 'none'; }, { passive: true });
+
+    // ========================================
+    // ORBS
+    // ========================================
+    const orbContainer = document.querySelector('.orb-container');
+    for (let i = 0; i < 8; i++) {
+      const orb = document.createElement('div');
+      orb.className = 'orb';
+      const size = Math.random() * 100 + 50;
+      Object.assign(orb.style, { width: size+'px', height: size+'px', left: Math.random()*100+'vw', top: Math.random()*100+'vh', animationDelay: Math.random()*10+'s' });
+      orb.style.setProperty('--x', `${Math.random()*200-100}px`);
+      orb.style.setProperty('--y', `${Math.random()*200-100}px`);
+      orbContainer.appendChild(orb);
+    }
+
+    // ========================================
+    // FAIRY CLICK
+    // ========================================
+    const fairyInfo = document.getElementById('fairyInfo');
+    const fairyNameEl = document.getElementById('fairyName');
+    const fairyPowerEl = document.getElementById('fairyPower');
+    const closeFairyInfo = document.getElementById('closeFairyInfo');
+    let activeFairy = null;
+
+    const fairyData = {
+      '1': { name: 'Luna Starwhisper', power: 'Weaves dreams from moonlight and brings peaceful sleep to weary souls' },
+      '2': { name: 'Aqua Crystalwing', power: 'Commands the gentle waters and heals hearts with soothing waves' },
+      '3': { name: 'Solara Goldenheart', power: 'Spreads joy and warmth, turning darkness into radiant light' },
+      '4': { name: 'Fern Meadowdance', power: 'Nurtures growth and breathes life into all things green and wild' }
+    };
+
+    fairies.forEach(fairy => {
+      fairy.style.pointerEvents = 'auto';
+      fairy.addEventListener('click', (e) => {
+        const fairyNum = fairy.getAttribute('data-fairy');
+        const data = fairyData[fairyNum];
+        fairyNameEl.textContent = data.name;
+        fairyPowerEl.textContent = data.power;
+        fairy.classList.add('showing-info');
+        activeFairy = fairy;
+        const rect = fairy.getBoundingClientRect();
+        fairyInfo.style.left = Math.min(Math.max(10, rect.left), window.innerWidth - 300) + 'px';
+        fairyInfo.style.top = Math.min(rect.top + rect.height + 20, window.innerHeight - 200) + 'px';
+        fairyInfo.classList.add('active');
+        for (let i = 0; i < 15; i++) setTimeout(() => createSparkle(rect.left + rect.width/2 + (Math.random()-0.5)*100, rect.top + rect.height/2 + (Math.random()-0.5)*100), i * 30);
+      });
+    });
+
+    function closeFairyInfoPopup() {
+      fairyInfo.classList.remove('active');
+      if (activeFairy) { activeFairy.classList.remove('showing-info'); activeFairy = null; }
+    }
+    closeFairyInfo.addEventListener('click', closeFairyInfoPopup);
+    document.addEventListener('click', (e) => {
+      if (fairyInfo.classList.contains('active') && !fairyInfo.contains(e.target) && !e.target.closest('.fairy-wrapper')) closeFairyInfoPopup();
+    });
+
+    // PERFORMANCE
+    // ========================================
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
+      else { if (!rafId) updateFairyInteraction(); }
+    });
+  </script>
 </body>
 </html>
