@@ -712,18 +712,19 @@ Moon Shadow Sunflower™
             <br><br>
             <a href="favorites.html" class="whimsical-button">Store</a>
           </p>
+          <p class="ms-disclosure" data-i18n="favDisc" style="margin-top:14px;font-size:12px;">As an Amazon Associate I earn from qualifying purchases. Thank you for supporting my creative world.</p>
         </div>
 
         <div class="card">
           <div class="card-star">✶</div>
           <h3 class="card-title">Image &amp; Video Editing</h3>
-          <p class="card-text">Exploring the fusion of art, artificial intelligence, and creative editing tools.</p>
+          <p class="card-text">Exploring the fusion of art, artificial intelligence, and creative editing tools.<br><br><a href="#process" class="whimsical-button">See the Magic</a></p>
         </div>
 
         <div class="card">
           <div class="card-star">✶</div>
           <h3 class="card-title">My Creations</h3>
-          <p class="card-text">Weaving dreams through pixels and light—the language my soul speaks.</p>
+          <p class="card-text">Weaving dreams through pixels and light—the language my soul speaks.<br><br><a href="#books" class="whimsical-button">Explore My Books</a></p>
         </div>
       </div>
     </div>
@@ -853,16 +854,6 @@ Moon Shadow Sunflower™
     </div>
   </section>
 
-  <!-- ===== NEW: Favorite Finds ===== -->
-  <section class="bg-clouds" id="favorites">
-    <div class="container">
-      <h2 class="section-heading" style="color:#3b2158;" data-i18n="favH">MoonShadow's Favorite Finds</h2>
-      <p class="ms-sub" data-i18n="favSub">Little treasures I truly love, from my altar to my self-care ritual.</p>
-      <p style="margin-top:10px;"><a href="favorites.html" class="whimsical-button" data-i18n="favBtn">Shop all my favorites</a></p>
-      <p class="ms-disclosure" data-i18n="favDisc">As an Amazon Associate I earn from qualifying purchases. Thank you for supporting my creative world.</p>
-    </div>
-  </section>
-
   <!-- Contact / Footer -->
   <footer class="bg-moon">
     <section>
@@ -919,6 +910,8 @@ Moon Shadow Sunflower™
         cardTitle1: "My Favorite Finds",
         cardText1: "I only share what I genuinely love. These products have earned their spot in my life (and cart!).",
         cardButton1: "Store",
+        cardButton2: "See the Magic",
+        cardButton3: "Explore My Books",
         cardTitle2: "Image & Video Editing",
         cardText2: "Exploring the fusion of art, artificial intelligence, and creative editing tools.",
         cardTitle3: "My Creations",
@@ -973,6 +966,8 @@ Moon Shadow Sunflower™
         cardTitle1: "Mis Favoritos",
         cardText1: "Solo comparto lo que genuinamente amo. ¡Estos productos se han ganado su lugar en mi vida (y mi carrito)!",
         cardButton1: "Tienda",
+        cardButton2: "Mira la Magia",
+        cardButton3: "Explora Mis Libros",
         cardTitle2: "Edición de Imagen y Video",
         cardText2: "Explorando la fusión del arte, la inteligencia artificial y las herramientas de edición creativa.",
         cardTitle3: "Mis Creaciones",
@@ -1027,6 +1022,8 @@ Moon Shadow Sunflower™
         cardTitle1: "Meus Favoritos",
         cardText1: "Só compartilho o que realmente amo. Esses produtos conquistaram seu lugar na minha vida (e no meu carrinho)!",
         cardButton1: "Loja",
+        cardButton2: "Veja a Magia",
+        cardButton3: "Explore Meus Livros",
         cardTitle2: "Edição de Imagem e Vídeo",
         cardText2: "Explorando a fusão de arte, inteligência artificial e ferramentas de edição criativa.",
         cardTitle3: "Minhas Criações",
@@ -1089,9 +1086,9 @@ Moon Shadow Sunflower™
       cards[0].querySelector('.card-title').textContent = t.cardTitle1;
       cards[0].querySelector('.card-text').innerHTML = t.cardText1 + '<br><br><a href="favorites.html" class="whimsical-button">' + t.cardButton1 + '</a>';
       cards[1].querySelector('.card-title').textContent = t.cardTitle2;
-      cards[1].querySelector('.card-text').textContent = t.cardText2;
+      cards[1].querySelector('.card-text').innerHTML = t.cardText2 + '<br><br><a href="#process" class="whimsical-button">' + t.cardButton2 + '</a>';
       cards[2].querySelector('.card-title').textContent = t.cardTitle3;
-      cards[2].querySelector('.card-text').textContent = t.cardText3;
+      cards[2].querySelector('.card-text').innerHTML = t.cardText3 + '<br><br><a href="#books" class="whimsical-button">' + t.cardButton3 + '</a>';
       document.querySelectorAll('.section-heading')[1].textContent = t.writingHeading;
       const stories = document.querySelectorAll('.story-block');
       stories[0].querySelector('.story-title').textContent = t.storyTitle1;
