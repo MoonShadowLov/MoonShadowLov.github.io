@@ -471,6 +471,7 @@ Moon Shadow Sunflower™
     .ms-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 16px; }
     .ms-shot { margin: 0; border-radius: 12px; overflow: hidden; background: rgba(255,255,255,0.15); box-shadow: 0 6px 18px rgba(0,0,0,0.18); aspect-ratio: 1 / 1; }
     .ms-shot img, .ms-shot video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ms-shot.ms-whole img { object-fit: contain; background: #0f0a1e; }
     .ms-grid-shop { grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); }
     .ms-product { background: #fff; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; color: #3a2255; box-shadow: 0 5px 15px rgba(0,0,0,0.06); transition: transform 0.3s; }
     .ms-product:hover { transform: translateY(-5px); }
@@ -842,14 +843,14 @@ Moon Shadow Sunflower™
       <p class="ms-sub ms-light" data-i18n="procSub">From the first spark to the final glow: a peek at my creations and how they come to life.</p>
       <div class="ms-gallery">
         <figure class="ms-shot"><video src="fairyvid5.mp4" playsinline controls preload="metadata"></video></figure>
-        <figure class="ms-shot"><img src="fairy%20art%20gallery1.jpg" alt="Fairy art gallery" loading="lazy"></figure>
-        <figure class="ms-shot"><img src="cfairy12.png" alt="Fairy creation" loading="lazy"></figure>
-        <figure class="ms-shot"><img src="fairy50.jpg" alt="Fairy art" loading="lazy"></figure>
+        <figure class="ms-shot ms-whole"><img src="gallery1-wm.jpg" alt="Fairy art gallery" loading="lazy"></figure>
+        <figure class="ms-shot ms-whole"><img src="cfairy12-wm.jpg" alt="Fairy creation" loading="lazy"></figure>
+        <figure class="ms-shot"><img src="fairy50-wm.jpg" alt="Fairy art" loading="lazy"></figure>
         <figure class="ms-shot"><video src="hfairyv1.mp4" playsinline controls preload="metadata"></video></figure>
-        <figure class="ms-shot"><img src="fairy51.jpg" alt="Fairy art" loading="lazy"></figure>
-        <figure class="ms-shot"><img src="hfairy11.jpg" alt="Fairy art" loading="lazy"></figure>
-        <figure class="ms-shot"><img src="hfairy9.jpg" alt="Fairy art" loading="lazy"></figure>
-        <figure class="ms-shot"><img src="rfairy1.jpg" alt="Fairy art" loading="lazy"></figure>
+        <figure class="ms-shot ms-whole"><img src="fairy51-wm.jpg" alt="Fairy art" loading="lazy"></figure>
+        <figure class="ms-shot ms-whole"><img src="hfairy11-wm.jpg" alt="Fairy art" loading="lazy"></figure>
+        <figure class="ms-shot"><img src="hfairy9-wm.jpg" alt="Fairy art" loading="lazy"></figure>
+        <figure class="ms-shot ms-whole"><img src="rfairy1-wm.jpg" alt="Fairy art" loading="lazy"></figure>
       </div>
     </div>
   </section>
